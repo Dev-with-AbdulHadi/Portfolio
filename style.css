@@ -183,6 +183,29 @@ main > section h2 {
     font-size: 0.95rem;
 }
 
+.skill p.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.9rem;
+}
+
+.skill-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.skill-item img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    object-fit: contain;
+}
+
 /* Projects */
 .projects-container {
     display: grid;
