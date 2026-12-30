@@ -1,0 +1,325 @@
+:root {
+    color-scheme: light;
+    --color-ink: #1b2430;
+    --color-muted: #627080;
+    --color-paper: #ffffff;
+    --color-surface: #f5f7fa;
+    --color-border: #e3e8ef;
+    --color-accent: #3568d4;
+    --color-accent-hover: #2854b5;
+    --color-hero: #111a2b;
+    --color-hero-muted: #b6c1d1;
+    --content-width: 1080px;
+    --radius-card: 14px;
+    --radius-small: 8px;
+    --shadow-card: 0 8px 26px rgb(22 34 52 / 6%);
+}
+
+/* Base and typography */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+}
+
+body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+a:hover {
+    color: var(--color-accent-hover);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* Dark hero and navigation */
+header {
+    min-height: 440px;
+    padding: 1.25rem max(1.5rem, calc((100% - var(--content-width)) / 2));
+    background: var(--color-hero);
+    color: var(--color-paper);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+}
+
+.logo {
+    color: var(--color-paper);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.logo:hover {
+    color: #b9ccff;
+}
+
+.hero {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 5.25rem 0 5.75rem;
+}
+
+.hero p:first-child {
+    margin-bottom: 0.8rem;
+    color: var(--color-hero-muted);
+    font-size: 1.05rem;
+}
+
+.hero h1 {
+    margin-bottom: 0.65rem;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.055em;
+}
+
+.hero h2 {
+    margin-bottom: 1.15rem;
+    color: #c6d3e6;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 500;
+}
+
+.hero p:last-child {
+    max-width: 38rem;
+    margin-bottom: 0;
+    color: var(--color-hero-muted);
+    font-size: 1.1rem;
+}
+
+/* Main content sections */
+main {
+    width: min(var(--content-width), calc(100% - 3rem));
+    margin: 0 auto;
+}
+
+main > section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+main > section h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.8rem, 4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+#about > p {
+    max-width: 48rem;
+    margin-bottom: 0;
+    color: var(--color-muted);
+    font-size: 1.08rem;
+}
+
+/* Skills grid */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.skill {
+    min-height: 145px;
+    padding: 1.4rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.skill:hover {
+    transform: translateY(-3px);
+    border-color: #cbd7eb;
+    box-shadow: var(--shadow-card);
+}
+
+.skill h3,
+.project-card h3 {
+    margin-bottom: 0.55rem;
+    font-size: 1.08rem;
+    font-weight: 650;
+}
+
+.skill p {
+    margin-bottom: 0;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+/* Projects */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.25rem;
+}
+
+.project-card {
+    padding: 1.75rem;
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 3px 14px rgb(22 34 52 / 3%);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.project-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd7eb;
+    box-shadow: var(--shadow-card);
+}
+
+.project-card p {
+    color: var(--color-muted);
+}
+
+.project-card p:last-of-type {
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+}
+
+.project-card a,
+#contact > a {
+    display: inline-block;
+    margin: 0 0.65rem 0.5rem 0;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid #d5deed;
+    border-radius: var(--radius-small);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.project-card a:hover,
+#contact > a:hover {
+    background: #edf3ff;
+    border-color: #b9c9e6;
+}
+
+/* Contact */
+#contact > p {
+    margin-bottom: 1.25rem;
+    color: var(--color-muted);
+}
+
+#contact > a {
+    margin-bottom: 0;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-paper);
+}
+
+#contact > a:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+/* Footer */
+footer {
+    padding: 1.5rem;
+    background: var(--color-surface);
+    color: var(--color-muted);
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Responsive layout */
+@media (max-width: 760px) {
+    header {
+        min-height: auto;
+    }
+
+    .hero {
+        padding: 4.25rem 0 4.75rem;
+    }
+
+    main > section {
+        padding: 3.75rem 0;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    header {
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
+    }
+
+    main {
+        width: calc(100% - 2.5rem);
+    }
+
+    .hero {
+        padding: 3.5rem 0 4rem;
+    }
+
+    main > section {
+        padding: 3.25rem 0;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skill {
+        min-height: 0;
+    }
+
+    .project-card {
+        padding: 1.35rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
